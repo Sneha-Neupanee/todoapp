@@ -1,0 +1,40 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo List</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+</head>
+
+<body>
+
+    <h1>Todo List</h1>
+
+    <a href="/add/">Add Task</a>
+
+    <ul>
+        {% for task in tasks %}
+            <li>
+
+                {% if task.done %}
+                    <span class="done">{{ task.title }}</span>
+                {% else %}
+                    {{ task.title }}
+                    <a href="/done/{{ task.id }}/">Mark Done</a>
+                {% endif %}
+
+                <!-- DELETE BUTTON (must be inside loop) -->
+                <a href="/delete/{{ task.id }}/"
+                   onclick="return confirm('Delete this task?')">
+                   Delete
+                </a>
+
+            </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
